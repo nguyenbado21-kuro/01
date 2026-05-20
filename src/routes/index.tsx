@@ -12,9 +12,28 @@ import OrderDetail from '../pages/OrderDetail';
 import Profile from '../pages/Profile';
 import Promotions from '../pages/Promotions';
 
+// Admin Imports
+import AdminRoute from '../components/AdminRoute';
+import AdminLayout from '../layouts/AdminLayout';
+import AdminDashboard from '../pages/admin/Dashboard';
+import AdminUsers from '../pages/admin/Users';
+import AdminOrders from '../pages/admin/Orders';
+import AdminProducts from '../pages/admin/Products';
+
 export default function AppRoutes() {
   return (
     <Routes>
+      {/* Admin Routes */}
+      <Route path="/admin" element={<AdminRoute />}>
+        <Route element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="products" element={<AdminProducts />} />
+        </Route>
+      </Route>
+
+      {/* Main App Routes */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />

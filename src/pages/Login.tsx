@@ -22,6 +22,18 @@ export default function Login() {
     setError('');
     setLoading(true);
 
+    // Mock Admin Login Bypass
+    if (form.phone === 'admin' && form.password === 'admin') {
+      const mockAdminData = { id: 0, name: 'Quản trị viên', phone: 'admin', role: 'admin' };
+      login('mock_admin_token_12345', mockAdminData);
+      localStorage.setItem('userPhone', 'admin');
+      window.dispatchEvent(new CustomEvent('authChanged'));
+      setToast({ message: 'Đăng nhập tài khoản Admin mẫu thành công!', type: 'success' });
+      setTimeout(() => navigate('/admin'), 1500);
+      setLoading(false);
+      return;
+    }
+
     try {
       const response = await api.auth.login(form.phone, form.password) as any;
 
